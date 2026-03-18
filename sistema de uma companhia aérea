@@ -1,0 +1,155 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SISTEMA-AEREO.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+
+      *=============================
+      * CIA AEREA
+      *=============================
+       01 CIA-AEREA.
+          05 CIA-ID            PIC 9(5).
+          05 CIA-NOME          PIC X(50).
+          05 CIA-CNPJ          PIC X(18).
+          05 CIA-EMAIL         PIC X(50).
+          05 CIA-ATIVA         PIC X(3).
+
+      *=============================
+      * AEROPORTO
+      *=============================
+       01 AEROPORTO.
+          05 AER-ID            PIC 9(5).
+          05 AER-NOME          PIC X(50).
+          05 AER-ENDERECO      PIC X(100).
+          05 AER-HORARIO       PIC X(20).
+          05 AER-FUNCIONAMENTO PIC X(30).
+          05 AER-SIGLA         PIC X(5).
+          05 AER-CNPJ          PIC X(18).
+
+      *=============================
+      * MODELO AVIAO
+      *=============================
+       01 MODELO-AVIAO.
+          05 MOD-ID            PIC 9(5).
+          05 MOD-MODELO        PIC X(50).
+          05 MOD-FABRICANTE    PIC X(50).
+          05 MOD-ENVERGADURA   PIC 9(5)V99.
+          05 MOD-CAPACIDADE    PIC 9(5).
+          05 MOD-PESO-MAX      PIC 9(7)V99.
+          05 MOD-ATIVA         PIC X(3).
+
+      *=============================
+      * VOOS
+      *=============================
+       01 VOOS.
+          05 VOO-ID            PIC 9(5).
+          05 VOO-AER-ORIGEM    PIC 9(5).
+          05 VOO-AER-DESTINO   PIC 9(5).
+          05 VOO-DATA-SAIDA    PIC X(20).
+          05 VOO-DATA-CHEGADA  PIC X(20).
+          05 VOO-MODELO-ID     PIC 9(5).
+
+      *=============================
+      * RESERVAS
+      *=============================
+       01 RESERVAS.
+          05 RES-ID            PIC 9(5).
+          05 RES-NOME          PIC X(50).
+          05 RES-CPF-CNPJ      PIC X(18).
+          05 RES-CIA-ID        PIC 9(5).
+          05 RES-VOO-ID        PIC 9(5).
+          05 RES-CLASSE        PIC X(20).
+          05 RES-STATUS        PIC X(20).
+          05 RES-LOCALIZADOR   PIC X(10).
+          05 RES-ASSENTO       PIC X(5).
+
+      *=============================
+      * RELACAO AEROPORTO - AVIAO
+      *=============================
+       01 AEROPORTO-AVIAO.
+          05 REL-AER-ID        PIC 9(5).
+          05 REL-AVIAO-ID      PIC 9(5).
+          05 REL-ATIVA         PIC X(3).
+
+      *=============================
+      * VARIAVEIS AUXILIARES
+      *=============================
+       01 OPCAO                PIC 9 VALUE 0.
+
+       PROCEDURE DIVISION.
+
+       MAIN-PROGRAM.
+
+           PERFORM UNTIL OPCAO = 9
+               DISPLAY "===== SISTEMA AEREO ====="
+               DISPLAY "1 - CADASTRAR CIA AEREA"
+               DISPLAY "2 - CADASTRAR AEROPORTO"
+               DISPLAY "3 - CADASTRAR AVIAO"
+               DISPLAY "4 - CADASTRAR VOO"
+               DISPLAY "5 - CADASTRAR RESERVA"
+               DISPLAY "9 - SAIR"
+               ACCEPT OPCAO
+
+               EVALUATE OPCAO
+                   WHEN 1 PERFORM CADASTRAR-CIA
+                   WHEN 2 PERFORM CADASTRAR-AEROPORTO
+                   WHEN 3 PERFORM CADASTRAR-AVIAO
+                   WHEN 4 PERFORM CADASTRAR-VOO
+                   WHEN 5 PERFORM CADASTRAR-RESERVA
+               END-EVALUATE
+           END-PERFORM.
+
+           STOP RUN.
+
+      *=============================
+      * CADASTROS
+      *=============================
+
+       CADASTRAR-CIA.
+           DISPLAY "ID: " ACCEPT CIA-ID
+           DISPLAY "NOME: " ACCEPT CIA-NOME
+           DISPLAY "CNPJ: " ACCEPT CIA-CNPJ
+           DISPLAY "EMAIL: " ACCEPT CIA-EMAIL
+           DISPLAY "ATIVA (SIM/NAO): " ACCEPT CIA-ATIVA
+           DISPLAY "CIA CADASTRADA COM SUCESSO!".
+       
+       CADASTRAR-AEROPORTO.
+           DISPLAY "ID: " ACCEPT AER-ID
+           DISPLAY "NOME: " ACCEPT AER-NOME
+           DISPLAY "ENDERECO: " ACCEPT AER-ENDERECO
+           DISPLAY "HORARIO: " ACCEPT AER-HORARIO
+           DISPLAY "FUNCIONAMENTO: " ACCEPT AER-FUNCIONAMENTO
+           DISPLAY "SIGLA: " ACCEPT AER-SIGLA
+           DISPLAY "CNPJ: " ACCEPT AER-CNPJ
+           DISPLAY "AEROPORTO CADASTRADO!".
+
+       CADASTRAR-AVIAO.
+           DISPLAY "ID: " ACCEPT MOD-ID
+           DISPLAY "MODELO: " ACCEPT MOD-MODELO
+           DISPLAY "FABRICANTE: " ACCEPT MOD-FABRICANTE
+           DISPLAY "ENVERGADURA: " ACCEPT MOD-ENVERGADURA
+           DISPLAY "CAPACIDADE: " ACCEPT MOD-CAPACIDADE
+           DISPLAY "PESO MAX: " ACCEPT MOD-PESO-MAX
+           DISPLAY "ATIVO: " ACCEPT MOD-ATIVA
+           DISPLAY "AVIAO CADASTRADO!".
+
+       CADASTRAR-VOO.
+           DISPLAY "ID: " ACCEPT VOO-ID
+           DISPLAY "AEROPORTO ORIGEM: " ACCEPT VOO-AER-ORIGEM
+           DISPLAY "AEROPORTO DESTINO: " ACCEPT VOO-AER-DESTINO
+           DISPLAY "DATA SAIDA: " ACCEPT VOO-DATA-SAIDA
+           DISPLAY "DATA CHEGADA: " ACCEPT VOO-DATA-CHEGADA
+           DISPLAY "MODELO AVIAO ID: " ACCEPT VOO-MODELO-ID
+           DISPLAY "VOO CADASTRADO!".
+
+       CADASTRAR-RESERVA.
+           DISPLAY "ID: " ACCEPT RES-ID
+           DISPLAY "NOME PASSAGEIRO: " ACCEPT RES-NOME
+           DISPLAY "CPF/CNPJ: " ACCEPT RES-CPF-CNPJ
+           DISPLAY "CIA ID: " ACCEPT RES-CIA-ID
+           DISPLAY "VOO ID: " ACCEPT RES-VOO-ID
+           DISPLAY "CLASSE: " ACCEPT RES-CLASSE
+           DISPLAY "STATUS: " ACCEPT RES-STATUS
+           DISPLAY "LOCALIZADOR: " ACCEPT RES-LOCALIZADOR
+           DISPLAY "ASSENTO: " ACCEPT RES-ASSENTO
+           DISPLAY "RESERVA CADASTRADA!".
